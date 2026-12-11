@@ -70,8 +70,34 @@ def valid_moves(board):
     return valid
     pass
 
-# Step 6 - four_in_a_row_horizontal (not yet solved)
-# TODO: implement
+# Step 6 - four_in_a_row_horizontal
+def four_in_a_row_horizontal(board):
+    # TODO: scan every row for four consecutive matching non-zero pieces horizontally
+    for i in range(6):
+        c = 0
+        for j in range(7):
+            ele = board[i][j]
+            k = j
+
+            if ele == 1:
+                c = 0
+                while k<7 and board[i][k] == 1:
+                    k += 1
+                    c += 1
+                if c >=4:
+                    return 1
+
+            elif ele == 2:
+                c = 0
+                while k<7 and board[i][k] == 2:
+                    k += 1
+                    c += 1
+                if c >= 4:
+                    return 2
+
+    return 0
+
+    pass
 
 # Step 7 - four_in_a_row_vertical (not yet solved)
 # TODO: implement
