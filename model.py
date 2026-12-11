@@ -17,8 +17,17 @@ def make_empty_board():
     return board
     pass
 
-# Step 2 - column_top_row (not yet solved)
-# TODO: implement
+# Step 2 - column_top_row
+def column_top_row(board, column):
+    """Return the lowest empty row in `column`, or -1 if the column is full."""
+    # TODO: scan the column from the bottom up and return the first empty row index
+
+    for i in range(len(board)-1, -1, -1):
+        if board[i][column] == 0:
+            return i
+
+    return -1
+    pass
 
 # Step 3 - drop_piece (not yet solved)
 # TODO: implement
