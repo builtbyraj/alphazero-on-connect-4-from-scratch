@@ -99,8 +99,34 @@ def four_in_a_row_horizontal(board):
 
     pass
 
-# Step 7 - four_in_a_row_vertical (not yet solved)
-# TODO: implement
+# Step 7 - four_in_a_row_vertical
+def four_in_a_row_vertical(board):
+    # TODO: scan every column for four consecutive matching non-zero pieces vertically
+
+    for i in range(7):
+        c = 0
+        for j in range(6):
+            if board[j][i] == 1:
+                c = 0
+                js = j
+                while js < 6 and board[js][i] == 1:
+                    c += 1
+                    js += 1
+                if c>=4:
+                    return 1
+
+            if board[j][i] == 2:
+                c = 0
+                js = j
+                while js<6 and board[js][i] == 2:
+                    c += 1
+                    js += 1
+                if c>=4:
+                    return 2
+
+    return 0
+
+    pass
 
 # Step 8 - four_in_a_row_diagonal_down_right (not yet solved)
 # TODO: implement
