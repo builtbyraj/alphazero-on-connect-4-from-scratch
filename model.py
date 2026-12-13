@@ -128,8 +128,21 @@ def four_in_a_row_vertical(board):
 
     pass
 
-# Step 8 - four_in_a_row_diagonal_down_right (not yet solved)
-# TODO: implement
+# Step 8 - four_in_a_row_diagonal_down_right
+def four_in_a_row_diagonal_down_right(board):
+
+    for i in range(3):
+        for j in range(4):
+
+            if board[i][j] != 0:
+
+                if (board[i][j] == board[i+1][j+1] ==
+                    board[i+2][j+2] == board[i+3][j+3]):
+
+                    return board[i][j]
+
+    return 0
+    pass
 
 # Step 9 - four_in_a_row_diagonal_up_right (not yet solved)
 # TODO: implement
