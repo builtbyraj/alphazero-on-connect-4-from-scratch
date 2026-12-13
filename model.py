@@ -51,6 +51,8 @@ def column_full(board, column):
     val = column_top_row(board, column)
     if val == -1:
         return True
+    if board[0][column] != 0:
+        return True
     else:
         return False
     pass
@@ -181,8 +183,11 @@ def check_winner(board):
                 return four_in_a_row_diagonal_up_right(board)
     pass
 
-# Step 11 - board_is_full (not yet solved)
-# TODO: implement
+# Step 11 - board_is_full
+def board_is_full(board):
+    # TODO: return True when no column has an empty slot left
+    return len(valid_moves(board)) == 0
+    pass
 
 # Step 12 - is_terminal (not yet solved)
 # TODO: implement
