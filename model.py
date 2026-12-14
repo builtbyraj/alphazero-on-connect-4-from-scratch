@@ -245,8 +245,19 @@ def encode_board(board, current_player):
 
     pass
 
-# Step 16 - board_to_torch_tensor (not yet solved)
-# TODO: implement
+# Step 16 - board_to_torch_tensor
+def board_to_torch_tensor(board, current_player):
+    # TODO: encode the board and return it as a float32 torch tensor of shape (1, 2, 6, 7).
+
+    encoded = encode_board(board, current_player)
+
+    tensor = torch.tensor(encoded, dtype=torch.float32)
+
+    tensor = tensor.unsqueeze(0)
+
+    return tensor
+
+    pass
 
 # Step 17 - init_conv_backbone (not yet solved)
 # TODO: implement
