@@ -259,8 +259,38 @@ def board_to_torch_tensor(board, current_player):
 
     pass
 
-# Step 17 - init_conv_backbone (not yet solved)
-# TODO: implement
+# Step 17 - init_conv_backbone
+import torch
+import torch.nn as nn
+def init_conv_backbone(in_channels=2, hidden_channels=16):
+    # TODO: Build a small convolutional backbone preserving the 6x7 spatial shape.
+
+    model = nn.Sequential(
+
+        #1st conv layer
+        nn.Conv2d(
+            in_channels,
+            hidden_channels,
+            kernel_size=3,
+            padding=1
+        ),
+
+        nn.ReLU(),
+
+        #2nd conv layer
+        nn.Conv2d(
+            hidden_channels,
+            hidden_channels,
+            kernel_size=3,
+            padding=1
+        ),
+
+        nn.ReLU()
+    )
+    
+    return model
+
+    pass
 
 # Step 18 - init_policy_head (not yet solved)
 # TODO: implement
