@@ -388,8 +388,17 @@ def policy_value_forward(net, encoded_board):
     return logits, value
     pass
 
-# Step 22 - action_mask (not yet solved)
-# TODO: implement
+# Step 22 - action_mask
+import numpy as np
+
+def action_mask(board):
+    mask = np.zeros(7, dtype=bool)
+
+    moves = valid_moves(board)
+
+    mask[moves] = True
+
+    return mask
 
 # Step 23 - masked_policy_logits (not yet solved)
 # TODO: implement
